@@ -573,14 +573,12 @@ function burst(){
 const envEl=$('#env'), envWrap=$('#envWrap'), openBtn=$('#openBtn');
 openBtn.addEventListener('click',()=>{
   if(openBtn.disabled) return;
-  openBtn.disabled=true;
-  openBtn.addEventListener('click',()=>{
+ openBtn.addEventListener('click',()=>{
   if(openBtn.disabled) return;
   openBtn.disabled=true;
-  const bgm = document.getElementById('bgm');   // tambahan
-  bgm.volume = 0.5;                              // tambahan
-  bgm.play().catch(()=>{});                      // tambahan
-  envEl.classList.add('open'); ...
+  const bgm = document.getElementById('bgm');
+  bgm.volume = 0.5;
+  bgm.play().catch(()=>{});
   envEl.classList.add('open'); envWrap.classList.add('opened');
   setTimeout(()=>envWrap.classList.add('zoom'),wait(2300));
   setTimeout(()=>go('garden'),wait(2700));
